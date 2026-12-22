@@ -8,6 +8,7 @@
 !/app.py
 !/index.html
 !/config.example.json
+!/LICENSE
 !/static/
 /static/*
 !/static/app.js
@@ -30,3 +31,4 @@
 !/sample_data/
 !/demo/
 !/demo_data/
+!/docs/
