@@ -1,0 +1,15 @@
+{
+  "port": 8799,
+  "host": "127.0.0.1",
+  "xlsx_path": "sample_data/示例台账.xlsx",
+  "rep_xlsx": "sample_data/支付报账单清单.xlsx",
+  "prov_xlsx": "",
+  "fallback_xlsx": "",
+  "district_map": "sample_data/district_map.json",
+  "project_master": "sample_data/project_master.json",
+  "id_alias": {},
+  "max_age_days": 7,
+  "salt": "<首次运行自动生成，或执行 python app.py set-password 你的密码>",
+  "pw_hash": "<首次运行自动生成，或执行 python app.py set-password 你的密码>",
+  "secret": "<首次运行自动生成>"
+}

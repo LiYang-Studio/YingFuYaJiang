@@ -1,0 +1,71 @@
+/* ap-cockpit 对 swarm-build 的品牌化覆写 + 表格逐行落位 */
+:root{
+  --sb-select:#f0c96a;                 /* 选中框/W×H徽章/高亮：驾驶舱金 */
+  --sb-glass:rgba(12,14,17,.85);
+  --sb-glass-ink:#f2d488;
+  --sb-glass-line:rgba(217,180,91,.28);
+}
+.sb-credit{font-size:11px;color:#ada79a;margin-top:8px;letter-spacing:.04em}
+html[data-theme="light"] .sb-credit{color:#5a6b7f}
+html[data-theme="light"]{ --sb-select:#c99a3b; }
+
+/* W×H 尺寸徽章：库默认白字压彩底，在两主题的金底 --sb-select 上对比不足（深1.58:1/浅2.57:1）；
+   改近黑字，与库自身名牌惯例一致（深12.1:1/浅7.5:1） */
+.sb-sel__wh{color:#0b0b0a}
+
+/* 开场动画期（幕布+构建）滚动条「透明占位」：去浏览器框感的同时保持 15px 占位不变。
+   Ⓟ 2026-12-19 修复画面左跳（用户报告）：原用 scrollbar-width:none + ::-webkit-scrollbar{display:none}
+   把滚动条彻底销毁（零占位），finishClean 移除 .swarm-js 后默认滚动条回归 → 内容宽突变 15px、整屏左跳。
+   现改 track/thumb 全透明：动画期滚动条仍占位 15px（隐形），收尾后正常显现，两态内容宽一致、零位移。
+   （glue.js finishClean 仍派发 resize 兜底，此改动后为 no-op） */
+html.swarm-js::-webkit-scrollbar{background:transparent}
+html.swarm-js::-webkit-scrollbar-thumb{background:transparent}
+html.swarm-js::-webkit-scrollbar-track{background:transparent}
+
+/* 明细表逐行落位：构建完成前隐藏，完成后逐行动画出现 */
+.swarm-js #allTable tr{opacity:0}
+/* 动画只挂 tbody 行：thead tr 若也吃 apRowIn，forwards 填充会让 Chrome 保留单位阵 transform，
+   把 thead tr 降成 z-auto stacking context，困住 th 的 z-index:3，导致 tbody 行(各自也是
+   stacking context)整行反盖在吸顶表头之上（演示实测的"表头与内容重合"根因）。
+   thead 不参与动画 → 无 stacking context → th(z3) 恢复盖在一切行之上。 */
+.swarm-js #allTable.stamp tbody tr{opacity:0;animation:apRowIn .45s ease-out forwards}
+@keyframes apRowIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* 面板外壳：区域建成（.swarm-done）前不许露出白卡边框——开场=纯底页面+施工动画，外壳最后"刷"上去 */
+main.grid > section{transition:background-color .6s ease,border-color .6s ease,box-shadow .6s ease}
+.swarm-js main.grid > section:not(.swarm-done){background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.panel::before{transition:opacity .6s ease}
+.swarm-js main.grid > section:not(.swarm-done)::before{opacity:0!important}
+.swarm-js header.topbar:not(.swarm-done){border-bottom-color:transparent!important}
+
+/* 开场幕布（导入界面）：浅色·暖金奢侈 E案（2026-12-19，对标 Matthew Fisher off-white＋衬线＋金）：cream 米石底＋墨棕题字＋暖金流光；深色=墨金不变 */
+#sbIntro{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#f3eee4,#e7dfcf);display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+#sbIntro.out{opacity:0}
+.sbIntroCard{text-align:center;user-select:none}
+.sbIntroKicker{color:#6d6152;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.34em;margin-bottom:14px}
+.sbIntroTitle{color:#241a13;font-size:27px;font-weight:700;letter-spacing:.3em;text-indent:.3em}
+.sbIntroBar{width:230px;height:2px;background:rgba(36,26,19,.14);margin:20px auto 12px;position:relative;overflow:hidden;border-radius:2px}
+.sbIntroBar span{position:absolute;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#bb944e,transparent);animation:sbIntroRun 1.05s linear infinite}
+@keyframes sbIntroRun{to{left:110%}}
+.sbIntroHint{color:#6d6152;font-size:12.5px;letter-spacing:.14em}
+html[data-theme="dark"] #sbIntro{background:#0c0e11}
+html[data-theme="dark"] .sbIntroKicker{color:#ada79a}
+html[data-theme="dark"] .sbIntroTitle{color:#f0c96a}
+html[data-theme="dark"] .sbIntroBar{background:rgba(240,201,106,.16)}
+html[data-theme="dark"] .sbIntroBar span{background:linear-gradient(90deg,transparent,#f0c96a,transparent)}
+html[data-theme="dark"] .sbIntroHint{color:#ada79a}
+
+/* 第十九轮保险：清单页签（应付挂账清单/压降分类清单）不提前显形的双保险——即使 step() stamp
+   因时序原因未打上，#viewTabs 在构建期（.swarm-js）也保持隐藏；明细区建成后库给它加 .sb-built，
+   本规则自然失效（淡入时序不变）；收尾移除 .swarm-js 后本规则整体失效 */
+.swarm-js #viewTabs:not(.sb-built){opacity:0}
+
+/* ── 第二十八轮性能优化（用户报告：整个动画变卡＋紫线往下拉卡顿一下）──
+   ① .sb-trace 底部胶囊 backdrop-filter:blur(16px)：构建期~24s 全程挂着，背后页面每帧在变
+      （面板显影/柱生长），浏览器每帧重模糊背景区域；而胶囊底色已 85% 不透明、模糊几乎不可见
+      ——移除，零视觉损失、省下每帧一次背景重模糊（构建期最大单项开销）。
+   ② 扫描线辉光 14px→8px：每帧 translateY 移动的发光元素，收窄模糊核降合成成本。
+   ③ 光标字形投影 drop-shadow 5px→3px：构建期 9 智能体＋终幕 9 鱼每帧各一次离屏滤镜，降半径降本。 */
+.sb-trace{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.sb-scene__scan{box-shadow:0 0 8px 1px color-mix(in srgb, var(--c) 60%, transparent)!important}
+.sb-g{filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))!important}

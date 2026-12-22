@@ -1,0 +1,32 @@
+# 白名单策略：默认忽略一切，只允许显式列出的文件入库。
+# 目的：真实业务台账(data/)、凭据(config.json/cookies.txt)、浏览器配置(chrome_profile/)、
+# 构建产物与调试脚本绝不进仓库。新增文件需在此显式放行。
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/app.py
+!/index.html
+!/config.example.json
+!/static/
+/static/*
+!/static/app.js
+!/static/style.css
+!/static/echarts.min.js
+!/static/xlsx.full.min.js
+!/standalone/
+/standalone/*
+!/standalone/app_core.js
+!/standalone/make_standalone.py
+!/standalone/make_standalone_v2.py
+!/standalone/make_standalone_stateless.py
+!/standalone/make_standalone_swarm.py
+!/standalone/swarm/
+/standalone/swarm/*
+!/standalone/swarm/glue.js
+!/standalone/swarm/ap-overrides.css
+!/standalone/swarm/swarm-build.js
+!/standalone/swarm/swarm-build.css
+!/sample_data/
+!/demo/
+!/demo_data/
