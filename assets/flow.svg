@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-label="数据流转示意">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#C98B3F"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="310" rx="14" fill="#191410"/>
+  <text x="40" y="46" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="20" font-weight="600" fill="#F3E9DA">数据流转 · 工作原理</text>
+  <text x="40" y="72" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#8C7A62">全程离线 · 零联网请求 · 数据不出本机</text>
+
+  <!-- row 1: daily flow -->
+  <g>
+    <rect x="40" y="100" width="270" height="66" rx="10" fill="#241C13" stroke="#E58A3A" stroke-opacity="0.45"/>
+    <text x="175" y="128" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="16" font-weight="600" fill="#EAD9BC">Excel 多源台账</text>
+    <text x="175" y="151" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="12" fill="#A89272">主台账 · 报账单 · 回款 · 通报</text>
+
+    <line x1="310" y1="133" x2="360" y2="133" stroke="#C98B3F" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <rect x="365" y="100" width="270" height="66" rx="10" fill="#241C13" stroke="#E58A3A" stroke-opacity="0.45"/>
+    <text x="500" y="128" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="16" font-weight="600" fill="#EAD9BC">拖入即更新</text>
+    <text x="500" y="151" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="12" fill="#A89272">SheetJS 本地解析 xlsx</text>
+
+    <line x1="635" y1="133" x2="685" y2="133" stroke="#C98B3F" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <rect x="690" y="100" width="270" height="66" rx="10" fill="#241C13" stroke="#E58A3A" stroke-opacity="0.45"/>
+    <text x="825" y="128" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="16" font-weight="600" fill="#EAD9BC">攻坚驾驶舱</text>
+    <text x="825" y="151" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="12" fill="#A89272">KPI · 钻取 · 对比 · 通报</text>
+  </g>
+
+  <!-- row 2: restore flow -->
+  <g>
+    <rect x="40" y="196" width="270" height="66" rx="10" fill="#241C13" stroke="#E58A3A" stroke-opacity="0.45"/>
+    <text x="175" y="224" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="16" font-weight="600" fill="#EAD9BC">数据包快照 .json</text>
+    <text x="175" y="247" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="12" fill="#A89272">授权导出 · 永不入库</text>
+
+    <line x1="310" y1="229" x2="360" y2="229" stroke="#C98B3F" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <rect x="365" y="196" width="270" height="66" rx="10" fill="#241C13" stroke="#E58A3A" stroke-opacity="0.45"/>
+    <text x="500" y="224" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="16" font-weight="600" fill="#EAD9BC">一键恢复全量</text>
+    <text x="500" y="247" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="12" fill="#A89272">拖入页面 · 版本存档对比</text>
+
+    <text x="690" y="222" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#A89272">演示版内置虚构数据：</text>
+    <text x="690" y="244" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#A89272">下载 Release 的 sample.html，</text>
+    <text x="690" y="266" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#A89272">双击即可完整体验。</text>
+  </g>
+</svg>

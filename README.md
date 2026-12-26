@@ -15,6 +15,15 @@
 
 </div>
 
+## 🎯 它解决什么问题
+
+专项攻坚类业务通常要**每天**汇总多份 Excel 台账（主台账、报账单清单、回款日报、每日通报），
+人工核对耗时且易错。本看板把这些工作压缩进**一个 HTML 文件**：
+
+- 打开即见全局：KPI 总览、目标 vs 实际、每日通报恢复情况
+- 数据更新不再求人：新台账 .xlsx **直接拖进页面**，浏览器本地解析，秒级刷新
+- 随时向上汇报：多维钻取（区县 / 项目阶段 / 委托类型）、历史版本任选两版对比
+
 > ⚠️ **本仓库所有数据均为虚构**（示例市 / 示例区 A-D，SF-2026-xxx 编号），
 > 仅用于演示数据结构与界面效果，不含任何真实业务信息。
 
@@ -31,23 +40,42 @@
 - **数据包一键恢复**：授权快照（.json）拖入即恢复全量数据（数据包永不随仓库分发）
 - **零门槛运行**：服务端只需 Python 标准库 `http.server`（+ `openpyxl` 解析 xlsx）
 
+![数据流转](assets/flow.svg)
+
 ## 🚀 快速开始 Quick Start
 
-### 方式一：演示版（最快）
+### 方式一 · 零门槛演示（无需克隆、无需安装）
 
-用浏览器打开 `demo/YingFuYaJiang-WZT-YQ-sample.html` —— 内嵌虚构数据，完整可交互。
+到 [Releases](../../releases) 页下载 `YingFuYaJiang-WZT-YQ-sample.html`，
+**双击用浏览器打开**即可——内嵌虚构数据，全部功能可交互，全程不联网。
 
-### 方式二：本地跑服务端
+### 方式二 · 演示版源码（克隆仓库）
 
 ```bash
 git clone https://github.com/LiYang-Studio/YingFuYaJiang.git
 cd YingFuYaJiang
+```
+
+用浏览器打开 `demo/YingFuYaJiang-WZT-YQ-sample.html` —— 与 Release 资产相同，便于二次修改
+（`demo/build_demo.py` 可从 `demo_data/` 夹具重新构建演示版）。
+
+### 方式三 · 本地跑服务端（接自己的台账）
+
+```bash
 pip install -r requirements.txt
 cp config.example.json config.json
 python app.py   # 首次运行自动生成访问密码并打印
 ```
 
 浏览器打开 <http://127.0.0.1:8799>（仅绑定本机）。
+
+## 📦 数据包机制（老用户看这里）
+
+| | 说明 |
+|---|---|
+| **是什么** | 全量数据的授权快照（`.json`），由 `demo/make_datapack.py` 一类脚本从台账导出 |
+| **为什么不在仓库里** | 数据包可能含真实业务数据，**永久排除在仓库之外**（见 `.gitignore` 白名单策略） |
+| **怎么用** | 在看板页面拖入 `.json` 快照 → 一键恢复全量数据；配合版本存档可做任意两版对比 |
 
 ## ⚙️ 配置说明
 
@@ -84,6 +112,7 @@ demo/                   # 演示版构建脚本 + 示例 HTML（零真实数据�
 demo_data/              # 演示版专用虚构夹具
 sample_data/            # 虚构示例台账（xlsx + json）
 docs/                   # 界面截图
+assets/                 # README 图示
 ```
 
 ## 🛠 技术栈
